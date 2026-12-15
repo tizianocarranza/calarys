@@ -15,7 +15,7 @@ export const lightSourceDefinition = defineComponent<LightSourceConfig>({
   name: "Light Source",
 
   description:
-    "One light for the whole page: every Calarys component inside it shades, highlights and casts shadows from the same pointer-driven source.",
+    "An optional, pointer-driven light. Wrap a section (or your whole app) in it and the Calarys components inside shade, highlight and cast shadows from the same source. Without it they keep their plain look.",
 
   version: "0.1.0",
 

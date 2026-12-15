@@ -11,11 +11,15 @@ type ComponentUsageProps = {
     exportName: string;
     props: ComponentPropDoc[];
   };
+  importPath?: string;
 };
 
-export function ComponentUsage({ definition }: ComponentUsageProps) {
+export function ComponentUsage({
+  definition,
+  importPath = "@calarys/ui",
+}: ComponentUsageProps) {
   const importCode = `import "@calarys/ui/styles.css";
-import { ${definition.exportName} } from "@calarys/ui";`;
+import { ${definition.exportName} } from "${importPath}";`;
 
   const exampleCode = definition.generateCodeFromConfig(
     definition.defaultConfig,

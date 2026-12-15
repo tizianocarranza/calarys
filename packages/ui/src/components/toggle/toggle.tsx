@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 
-import { useLight } from "../../foundations/light-source";
+import { useLight } from "../../extras/light-source";
 
 import styles from "./toggle.module.css";
 

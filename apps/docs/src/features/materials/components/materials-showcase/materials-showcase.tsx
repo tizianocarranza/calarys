@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  LightSource,
-  MagneticButton,
-  SpotlightCard,
-  Toggle,
-  type LightSourceFinish,
-} from "@calarys/ui";
+import { MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
+import { LightSource, type LightSourceFinish } from "@calarys/ui/light";
 
 import styles from "./materials-showcase.module.css";
 
@@ -65,14 +60,14 @@ export function MaterialsShowcase() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <span className={styles.eyebrow}>Foundations</span>
+        <span className={styles.eyebrow}>Extras · Light</span>
 
         <h1 className={styles.title}>Materials</h1>
 
         <p className={styles.lead}>
-          Calarys never asks which material you like. Each part of a component
-          has a role, and the role decides the material. You choose a finish
-          for the whole system; colors stay yours.
+          An optional layer on top of the light. Inside a LightSource with a
+          finish, each part of a component takes the material its role
+          implies. You choose the finish; colors stay yours.
         </p>
       </header>
 

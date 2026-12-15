@@ -25,8 +25,8 @@ describe("light source definition", () => {
     expect(onyx).toContain('finish="onyx"');
   });
 
-  it("reads its source from the foundations folder of @calarys/ui", async () => {
-    const files = await getComponentSource(lightSourceDefinition.id, "foundations");
+  it("reads its source from the extras folder of @calarys/ui", async () => {
+    const files = await getComponentSource(lightSourceDefinition.id, "extras");
     const fileNames = files.map((file) => file.name);
 
     expect(fileNames).toContain("light-source.tsx");

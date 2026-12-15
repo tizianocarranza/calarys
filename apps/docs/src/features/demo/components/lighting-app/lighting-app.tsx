@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  LightSource,
-  MagneticButton,
-  SpotlightCard,
-  Toggle,
-} from "@calarys/ui";
+import { MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
+import { LightSource } from "@calarys/ui/light";
 import { useState } from "react";
 
 import styles from "./lighting-app.module.css";

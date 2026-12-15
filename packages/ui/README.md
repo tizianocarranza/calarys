@@ -14,54 +14,10 @@ Import the shared tokens once (e.g. in your root layout), then the components:
 
 ```tsx
 import "@calarys/ui/styles.css";
-import { LightSource, MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
+import { MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
 ```
 
 All components are client components (`"use client"`).
-
-## Foundations
-
-Foundations are not components you place: they are the systems every component shares. They live in `src/foundations/` and are exported from the package root like the components.
-
-### `LightSource`
-
-One light for the whole page. Wrap your app (or a section) in it and every Calarys component inside shades itself from the same pointer-driven light: the Magnetic Button gets a specular highlight and a rim, the Spotlight Card's glow and rim follow the light (nearby cards catch its spill) and its shadow falls away from it, and the Toggle's thumb and groove are shaded from its direction. Outside a `LightSource` the components behave as before.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Content to light (required). |
-| `color` | `string` | `"#ffffff"` | Light color used for highlights and rims. |
-| `intensity` | `number` | `0.6` | Highlight strength (0–1). |
-| `reach` | `number` | `480` | Distance in px from a component's edge at which the light fades out. |
-| `finish` | `"onyx" \| "ivory"` | — | Curated materials for every component inside (see [Materials](#materials)). Without it the components keep their plain look. |
-
-To light your own components, call `useLight(ref)` on an element. Inside a `LightSource` it sets `data-lit="true"` on it and keeps these CSS variables up to date (one layout read per frame for all lit elements):
-
-| Variable | Value |
-| --- | --- |
-| `--light-x`, `--light-y` | Light position relative to the element, in px. |
-| `--light-nx`, `--light-ny` | Unit vector from the element's center toward the light. |
-| `--light-proximity` | `0`–`1`; `1` while the light is over the element, `0` when it is out of reach or off the window. |
-
-The source also sets `--calarys-light-color` and `--calarys-light-intensity` for its subtree.
-
-### Materials
-
-Calarys never asks which material you like: each part of a component has a role, and the role decides its material.
-
-| Role | Material | Parts |
-| --- | --- | --- |
-| Surface (what you look at) | Matte: wide, soft sheen over a fine grain | Card faces, toggle tracks |
-| Touch (what you press or move) | Gloss: clearcoat and a tight highlight | Buttons, toggle thumbs |
-| Structure (what frames) | Metal: a 1px ring whose shine faces the light | Card and button edges |
-| Active (what is on) | Emission: it gives off light | A toggle that is on |
-
-Each part carries its role's material as `data-calarys-material`. Materials render inside a `LightSource` with a `finish`, which sets their colors:
-
-- `onyx`: matte black, polished graphite, dark steel, a warm LED.
-- `ivory`: ivory ceramic, black lacquer, brass, an amber LED.
-
-Colors stay free: a color prop you pass wins over the finish, and the materials still apply on top of it. Color props you leave unset take the finish's colors, and outside a finish they fall back to the defaults listed above.
 
 ## Components
 
@@ -113,6 +69,54 @@ An accessible switch built on a visually hidden native checkbox. Works controlle
 | `shadow` | `boolean` | `false` | Apply `--calarys-shadow-component-sm` to the track. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Switch size. |
 | `aria-label` | `string` | — | Accessible name for the checkbox (the toggle has no visible label). |
+
+## Extras (optional)
+
+Every component above is complete on its own. Extras are optional layers you can add on top; they live in `src/extras/` and are not exported from the package root.
+
+### `LightSource`
+
+```tsx
+import { LightSource, useLight } from "@calarys/ui/light";
+```
+
+A shared, pointer-driven light. Wrap a section (or your whole app) in it and the Calarys components inside shades itself from the same pointer-driven light: the Magnetic Button gets a specular highlight and a rim, the Spotlight Card's glow and rim follow the light (nearby cards catch its spill) and its shadow falls away from it, and the Toggle's thumb and groove are shaded from its direction. Outside a `LightSource` the components keep their plain look.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Content to light (required). |
+| `color` | `string` | `"#ffffff"` | Light color used for highlights and rims. |
+| `intensity` | `number` | `0.6` | Highlight strength (0–1). |
+| `reach` | `number` | `480` | Distance in px from a component's edge at which the light fades out. |
+| `finish` | `"onyx" \| "ivory"` | — | Curated materials for every component inside (see [Materials](#materials)). Without it the components keep their plain look. |
+
+To light your own components, call `useLight(ref)` on an element. Inside a `LightSource` it sets `data-lit="true"` on it and keeps these CSS variables up to date (one layout read per frame for all lit elements):
+
+| Variable | Value |
+| --- | --- |
+| `--light-x`, `--light-y` | Light position relative to the element, in px. |
+| `--light-nx`, `--light-ny` | Unit vector from the element's center toward the light. |
+| `--light-proximity` | `0`–`1`; `1` while the light is over the element, `0` when it is out of reach or off the window. |
+
+The source also sets `--calarys-light-color` and `--calarys-light-intensity` for its subtree.
+
+### Materials
+
+Calarys never asks which material you like: each part of a component has a role, and the role decides its material.
+
+| Role | Material | Parts |
+| --- | --- | --- |
+| Surface (what you look at) | Matte: wide, soft sheen over a fine grain | Card faces, toggle tracks |
+| Touch (what you press or move) | Gloss: clearcoat and a tight highlight | Buttons, toggle thumbs |
+| Structure (what frames) | Metal: a 1px ring whose shine faces the light | Card and button edges |
+| Active (what is on) | Emission: it gives off light | A toggle that is on |
+
+Each part carries its role's material as `data-calarys-material`. Materials render inside a `LightSource` with a `finish`, which sets their colors:
+
+- `onyx`: matte black, polished graphite, dark steel, a warm LED.
+- `ivory`: ivory ceramic, black lacquer, brass, an amber LED.
+
+Colors stay free: a color prop you pass wins over the finish, and the materials still apply on top of it. Color props you leave unset take the finish's colors, and outside a finish they fall back to the defaults listed above.
 
 ## Style tokens
 
