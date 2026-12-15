@@ -15,11 +15,11 @@ const sourceDirectory = path.join(
   "src",
 );
 
-// Components live in src/components; the systems they share (the light)
-// live in src/foundations.
+// Components live in src/components; optional add-ons (the light) live in
+// src/extras.
 export async function getComponentSource(
   componentId: string,
-  folder: "components" | "foundations" = "components",
+  folder: "components" | "extras" = "components",
 ): Promise<SourceFile[]> {
   const componentDirectory = path.join(sourceDirectory, folder, componentId);
 

@@ -10,7 +10,7 @@ import {
 import {
   LightSourcePlayground,
   lightSourceDefinition,
-} from "@/features/foundations";
+} from "@/features/extras";
 
 import styles from "./page.module.css";
 
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
 };
 
 export default async function LightPage() {
-  const sourceFiles = await getComponentSource("light-source", "foundations");
+  const sourceFiles = await getComponentSource("light-source", "extras");
 
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/foundations" className={styles.eyebrow}>
-          Foundations
+        <Link href="/extras" className={styles.eyebrow}>
+          Extras
         </Link>
 
         <div className={styles.titleRow}>
@@ -43,7 +43,10 @@ export default async function LightPage() {
       <ComponentTabs
         preview={<LightSourcePlayground />}
         code={<ComponentSource files={sourceFiles} />}
-        usage={<ComponentUsage definition={lightSourceDefinition} />}
+        usage={<ComponentUsage
+            definition={lightSourceDefinition}
+            importPath="@calarys/ui/light"
+          />}
       />
     </main>
   );

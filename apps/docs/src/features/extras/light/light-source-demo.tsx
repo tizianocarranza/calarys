@@ -1,10 +1,5 @@
-import {
-  LightSource,
-  MagneticButton,
-  SpotlightCard,
-  Toggle,
-  type LightSourceProps,
-} from "@calarys/ui";
+import { MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
+import { LightSource, type LightSourceProps } from "@calarys/ui/light";
 
 import styles from "./light-source-demo.module.css";
 

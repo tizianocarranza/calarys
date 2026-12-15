@@ -16,6 +16,12 @@ Each component is built around one carefully crafted interaction — a button th
 
 See [`packages/ui/README.md`](packages/ui/README.md) for the full props reference.
 
+### Extras
+
+Optional layers on top of the components, imported separately so nothing depends on them:
+
+- **Light** (`@calarys/ui/light`): wrap a section in `LightSource` and the components inside shade themselves from one pointer-driven light. With a `finish` (`onyx` or `ivory`) they also take curated materials. Without it they keep their plain look.
+
 ## Tech stack
 
 - **pnpm workspaces** monorepo (`pnpm@10.24.0`)
