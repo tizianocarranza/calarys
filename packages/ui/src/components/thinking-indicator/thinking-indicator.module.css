@@ -1,0 +1,103 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  font: inherit;
+}
+
+.figure {
+  display: block;
+  width: var(--thinking-size, 320px);
+  height: var(--thinking-size, 320px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 75%, transparent);
+  mask-image: radial-gradient(closest-side, #000 75%, transparent);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  min-height: 24px;
+  text-align: center;
+}
+
+.label {
+  color: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.elapsed,
+.slow {
+  color: inherit;
+  opacity: 0.6;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stop {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.stop:hover {
+  border-color: var(--thinking-accent, #ffaf55);
+}
+
+.stop:focus-visible {
+  outline: 2px solid var(--thinking-accent, #ffaf55);
+  outline-offset: 2px;
+}
+
+/* Inline: a 28px figure beside the label, for chats and buttons. */
+.root[data-variant="inline"] {
+  flex-direction: row;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.root[data-variant="inline"] .figure {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.root[data-variant="inline"] .status {
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.root[data-variant="inline"] .label {
+  font-size: 13px;
+}
+
+.root[data-variant="inline"] .elapsed {
+  font-size: 12px;
+}
+
+.root[data-variant="inline"] .stop {
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop {
+    transition: none;
+  }
+}

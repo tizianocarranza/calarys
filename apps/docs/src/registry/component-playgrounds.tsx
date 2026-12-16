@@ -10,19 +10,9 @@ import type { ComponentId } from "./component-registry";
 // whole registry. The import() calls must live in a Client Component: Next
 // does not code split Client Components dynamically imported from the server.
 const componentPlaygrounds: Record<ComponentId, ComponentType> = {
-  "magnetic-button": dynamic(() =>
-    import("./magnetic-button/magnetic-button-playground").then(
-      (module) => module.MagneticButtonPlayground,
-    ),
-  ),
-  "spotlight-card": dynamic(() =>
-    import("./spotlight-card/spotlight-card-playground").then(
-      (module) => module.SpotlightCardPlayground,
-    ),
-  ),
-  toggle: dynamic(() =>
-    import("./toggle/toggle-playground").then(
-      (module) => module.TogglePlayground,
+  "thinking-indicator": dynamic(() =>
+    import("./thinking-indicator/thinking-indicator-playground").then(
+      (module) => module.ThinkingIndicatorPlayground,
     ),
   ),
 };

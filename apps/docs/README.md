@@ -10,7 +10,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, CSS Modules and L
 
 | Route | Description |
 | --- | --- |
-| `/` | Hero ("Designed with intention.") and a showcase of live components. |
+| `/` | Hero ("Designed with intention.") and a live Thinking Indicator. |
 | `/components` | Explorer with text search (name, description, category, tags) and category filters. |
 | `/collections`, `/journal` | "Coming soon" placeholders. |
 | `/privacy`, `/terms` | Minimal legal pages. |

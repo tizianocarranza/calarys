@@ -51,34 +51,6 @@ const pages: PaletteResult[] = [
     href: "/journal",
     group: "Pages",
   },
-  {
-    id: "page-demo",
-    label: "Demo",
-    hint: "Noct, a lighting app built with Calarys",
-    href: "/demo",
-    group: "Pages",
-  },
-  {
-    id: "page-extras",
-    label: "Extras",
-    hint: "Optional layers for the components",
-    href: "/extras",
-    group: "Pages",
-  },
-  {
-    id: "page-light",
-    label: "Light",
-    hint: "Optional shared light",
-    href: "/extras/light",
-    group: "Pages",
-  },
-  {
-    id: "page-materials",
-    label: "Materials",
-    hint: "Optional finishes for the light",
-    href: "/extras/materials",
-    group: "Pages",
-  },
 ];
 
 export function CommandPalette({

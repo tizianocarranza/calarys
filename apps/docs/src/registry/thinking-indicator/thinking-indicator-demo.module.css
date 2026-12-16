@@ -1,0 +1,9 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-width: min(100%, 26rem);
+  padding: 2.5rem 2rem;
+  border-radius: 1.5rem;
+  background: #0b0b0c;
+  color: #f2efe9;
+}

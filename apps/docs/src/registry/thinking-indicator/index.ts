@@ -1,0 +1,1 @@
+export { thinkingIndicatorDefinition } from "./definition";

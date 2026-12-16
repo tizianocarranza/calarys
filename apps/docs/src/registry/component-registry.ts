@@ -1,11 +1,7 @@
-import { magneticButtonDefinition } from "./magnetic-button";
-import { spotlightCardDefinition } from "./spotlight-card";
-import { toggleDefinition } from "./toggle";
+import { thinkingIndicatorDefinition } from "./thinking-indicator";
 
 export const componentRegistry = {
-  "magnetic-button": magneticButtonDefinition,
-  "spotlight-card": spotlightCardDefinition,
-  toggle: toggleDefinition,
+  "thinking-indicator": thinkingIndicatorDefinition,
 } as const;
 
 export type ComponentId = keyof typeof componentRegistry;

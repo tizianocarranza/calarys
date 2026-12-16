@@ -14,65 +14,40 @@ Import the shared tokens once (e.g. in your root layout), then the components:
 
 ```tsx
 import "@calarys/ui/styles.css";
-import { MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
+import { ThinkingIndicator } from "@calarys/ui";
 ```
 
 All components are client components (`"use client"`).
 
 ## Components
 
-### `MagneticButton`
+### `ThinkingIndicator`
 
-A pill button that moves toward the pointer while it is within `radius` of its center.
+Shows an AI at work. A thousand identical points draw a figure that only moves as a whole: a knot while it thinks and searches (searching loosens it), a crystal while it compares (comparing tightens it), and, when `status` becomes `"done"`, the points travel to write the first words of `answer` (or gather into one point without it). Pulses of light run along the figure and distant points flash in pairs while there is real activity; when nothing changes for 30 s it dims instead of faking progress. The pointer pushes nearby points away with a small ripple. With `prefers-reduced-motion` the figure stays still and changes instantly.
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` | `string` | `"Magnetic Button"` | Button label. |
-| `radius` | `number` | `140` | Attraction radius in px. |
-| `strength` | `number` | `0.35` | Fraction of the pointer distance the button follows (0–1). |
-| `duration` | `number` | `250` | Transition duration in ms. |
-| `backgroundColor` | `string` | `"#111111"` | Button background. |
-| `textColor` | `string` | `"#ffffff"` | Label color. |
-| `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | Called when the button is pressed. |
-
-### `SpotlightCard`
-
-A card with a radial spotlight that follows the pointer and fades out on leave.
+It draws on a `<canvas>`. Light colors are blended additively and look best on dark surfaces; on light surfaces pass dark colors.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Card content (required). |
-| `radius` | `number` | `200` | Spotlight radius in px. |
-| `intensity` | `number` | `0.65` | Spotlight opacity (0–1). |
-| `spotlightColor` | `string` | `"#ffffff"` | Spotlight color. |
-| `backgroundColor` | `string` | `"#e9e7e2"` | Card background. |
-| `textColor` | `string` | `"#181714"` | Text color. |
-| `border` | `boolean` | `true` | Show a 1px border. |
-| `borderColor` | `string` | `"rgba(0, 0, 0, 0.12)"` | Border color. |
-| `shadow` | `boolean` | `false` | Apply `--calarys-shadow-component-lg`. |
-| `padding` | `number` | `32` | Inner padding in px. |
-| `cornerRadius` | `number` | `24` | Border radius in px. |
+| `status` | `"thinking" \| "searching" \| "comparing" \| "done"` | `"thinking"` | What the AI is doing; each change sends the points to a new figure. |
+| `label` | `string` | — | The current step in words, announced politely (`role="status"`). |
+| `answer` | `string` | `""` | First words of the answer, written by the points when done. |
+| `variant` | `"full" \| "inline"` | `"full"` | `inline` is a 28px figure beside the label, for chats and buttons. |
+| `size` | `number` | `320` | Figure size in px (full variant). |
+| `color` | `string` | `"#ffd6aa"` | Point color (hex). |
+| `accentColor` | `string` | `"#ffaf55"` | Color of points lit by activity (hex). |
+| `interactive` | `boolean` | `true` | Pointer ripple on nearby points. |
+| `showElapsed` | `boolean` | `true` | Show elapsed seconds after 10 s. |
+| `onStop` | `() => void` | — | When set, a stop button appears after 30 s. |
+| `stopLabel` | `string` | `"Stop"` | Stop button text. |
+| `slowLabel` | `string` | `"Taking longer than usual"` | Note shown after 30 s. |
+| `className` | `string` | — | Extra class for the root. |
 
-### `Toggle`
-
-An accessible switch built on a visually hidden native checkbox. Works controlled (`checked` + `onChange`) or uncontrolled (`defaultChecked`).
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `checked` | `boolean` | — | Controlled state. |
-| `defaultChecked` | `boolean` | `false` | Initial state when uncontrolled. |
-| `onChange` | `(checked: boolean) => void` | — | Called with the next state. |
-| `disabled` | `boolean` | `false` | Disables interaction. |
-| `activeColor` | `string` | `"#181714"` | Track color when on. |
-| `inactiveColor` | `string` | `"#d8d6d1"` | Track color when off. |
-| `thumbColor` | `string` | `"#ffffff"` | Thumb color. |
-| `shadow` | `boolean` | `false` | Apply `--calarys-shadow-component-sm` to the track. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Switch size. |
-| `aria-label` | `string` | — | Accessible name for the checkbox (the toggle has no visible label). |
+The root exposes `data-status`, `data-variant`, `aria-busy` and the CSS variables `--thinking-size`, `--thinking-color` and `--thinking-accent`.
 
 ## Extras (optional)
 
-Every component above is complete on its own. Extras are optional layers you can add on top; they live in `src/extras/` and are not exported from the package root.
+Every component above is complete on its own. Extras are optional layers you can add on top; they live in `src/extras/` and are not exported from the package root. No current component opts into the light.
 
 ### `LightSource`
 
@@ -80,7 +55,7 @@ Every component above is complete on its own. Extras are optional layers you can
 import { LightSource, useLight } from "@calarys/ui/light";
 ```
 
-A shared, pointer-driven light. Wrap a section (or your whole app) in it and the Calarys components inside shades itself from the same pointer-driven light: the Magnetic Button gets a specular highlight and a rim, the Spotlight Card's glow and rim follow the light (nearby cards catch its spill) and its shadow falls away from it, and the Toggle's thumb and groove are shaded from its direction. Outside a `LightSource` the components keep their plain look.
+A shared, pointer-driven light. Wrap a section (or your whole app) in it and any component that opts in with `useLight` shades itself from the same light. Outside a `LightSource` components keep their plain look.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
