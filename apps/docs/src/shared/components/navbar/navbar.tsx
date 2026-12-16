@@ -4,28 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import type { ExplorerItem } from "@/features/explorer/types/explorer";
-import { CommandPalette, useShortcutLabel } from "@/features/search";
-
 import styles from "./navbar.module.css";
 
-type NavbarProps = {
-  searchItems: ExplorerItem[];
-};
-
-export function Navbar({ searchItems }: NavbarProps) {
+export function Navbar() {
   const pathname = usePathname();
   const isLanding = pathname === "/";
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  const shortcutLabel = useShortcutLabel();
-
   const links = [
-    { label: "Components", href: "/components" },
-    { label: "Collections", href: "/collections" },
-    { label: "Journal", href: "/journal" },
+    { label: "Notas", href: "/" },
     { label: "GitHub ↗", href: "https://github.com/tizianocarranza/calarys" },
   ];
 
@@ -57,27 +44,9 @@ export function Navbar({ searchItems }: NavbarProps) {
         </div>
 
         <button
-          className={styles.search}
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => {
-            setSearchOpen(true);
-          }}
-        >
-          <span>Search</span>
-          <kbd className={styles.kbd}>{shortcutLabel}</kbd>
-        </button>
-
-        <CommandPalette
-          items={searchItems}
-          open={searchOpen}
-          onOpenChange={setSearchOpen}
-        />
-
-        <button
           className={styles.menuButton}
           type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
           onClick={handleMenuClick}
         >
@@ -105,7 +74,7 @@ export function Navbar({ searchItems }: NavbarProps) {
             </div>
 
             <div className={styles.menuFooter}>
-              <span>Designed with intention.</span>
+              <span>Aprender en voz alta.</span>
               <span>© 2026</span>
             </div>
           </div>

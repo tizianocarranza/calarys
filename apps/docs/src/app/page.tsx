@@ -1,39 +1,33 @@
-import { ComponentShowcase } from "../shared/components";
-import styles from "./page.module.css";
-import { ThinkingIndicatorDemo } from "../registry/thinking-indicator/thinking-indicator-demo";
+import { PostList } from "@/features/posts";
+import { getPosts } from "@/features/posts/get-posts";
 
-export default function Home() {
+import styles from "./page.module.css";
+
+export default async function Home() {
+  const posts = await getPosts();
+
   return (
-    <main>
-      <section className={styles.hero}>
+    <main className={styles.page}>
+      <header className={styles.hero}>
         <h1 className={styles.title}>
-          Designed
+          Aprender
           <br />
-          with intention.
+          en voz alta.
         </h1>
 
-        <div className={styles.explore}>
-          <div className={styles.exploreLine} />
+        <p className={styles.lead}>
+          Notas sobre los conceptos que voy aprendiendo, explicados con mis
+          palabras.
+        </p>
+      </header>
 
-          <span className={styles.exploreLabel}>EXPLORE CALARYS</span>
-        </div>
+      <section aria-labelledby="notas" className={styles.posts}>
+        <h2 id="notas" className={styles.sectionLabel}>
+          Notas
+        </h2>
+
+        <PostList posts={posts} />
       </section>
-
-      <ComponentShowcase
-        items={[
-          {
-            id: "thinking-indicator",
-            component: (
-              <ThinkingIndicatorDemo
-                size={360}
-                answer="CSS first"
-                color="#c8641a"
-                accentColor="#a84a00"
-              />
-            ),
-          },
-        ]}
-      />
     </main>
   );
 }

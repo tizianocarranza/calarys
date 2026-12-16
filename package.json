@@ -3,8 +3,8 @@
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
-    "dev": "pnpm --filter @calarys/docs dev",
-    "build": "pnpm --filter @calarys/docs build",
+    "dev": "pnpm --filter @calarys/blog dev",
+    "build": "pnpm --filter @calarys/blog build",
     "lint": "pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test"

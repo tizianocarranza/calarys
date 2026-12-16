@@ -1,0 +1,184 @@
+.page {
+  padding: 18vh clamp(1rem, 5vw, 5rem) 6rem;
+}
+
+.header {
+  max-width: 48rem;
+  margin-bottom: 5rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 3rem;
+
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.back:hover {
+  color: var(--muted);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+.meta {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-serif);
+  font-size: var(--text-display-md);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.description {
+  max-width: 36rem;
+  margin: 2rem 0 0;
+
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Post body, written in MDX. */
+.prose {
+  max-width: 40rem;
+
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+  margin: 0 0 1.5rem;
+}
+
+.prose h2,
+.prose h3 {
+  margin: 3.5rem 0 1rem;
+
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.prose h2 {
+  font-size: 2.25rem;
+}
+
+.prose h3 {
+  font-size: 1.625rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+  color: var(--muted);
+}
+
+.prose blockquote {
+  padding-left: 1.25rem;
+
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.5;
+
+  border-left: 1px solid var(--foreground);
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+
+  background: rgb(17 17 17 / 6%);
+  border-radius: 0.25rem;
+}
+
+.prose pre {
+  overflow-x: auto;
+
+  padding: 1.25rem 1.5rem;
+
+  color: #f2efe9;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+
+  background: #151515;
+  border-radius: 0.75rem;
+}
+
+.prose pre:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.prose hr {
+  margin: 3.5rem 0;
+
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding-top: 8rem;
+  }
+
+  .header {
+    margin-bottom: 3.5rem;
+  }
+}
