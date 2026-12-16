@@ -4,7 +4,7 @@ Guidance for Claude Code (and other agents) working in this repository.
 
 ## Project overview
 
-Calarys is a pnpm monorepo containing a library of premium, interaction-focused React components and the site that documents them.
+Calarys is a pnpm monorepo containing a library of React components for AI interfaces (each one a deliberate design decision for a moment of working with an AI) and the site that documents them.
 
 - `packages/ui` → `@calarys/ui`: the components. **Source-only** package: `main`, `types` and `exports` point at `src/`, there is no build step. Next.js compiles it directly from the workspace.
 - `apps/docs` → `@calarys/docs`: Next.js 16 (App Router) site with a landing page, a searchable component explorer and a live playground per component.
@@ -60,7 +60,7 @@ src/
 Component conventions (follow them for every new component):
 
 - Start with `"use client"` when using hooks/events.
-- Export a named function component (`export function MagneticButton`) and its props type (`export type MagneticButtonProps`).
+- Export a named function component (`export function ThinkingIndicator`) and its props type (`export type ThinkingIndicatorProps`).
 - Declare defaults in the parameter destructuring.
 - Map visual props to **CSS custom properties** passed via an inline `style` object cast `as CSSProperties` (e.g. `"--button-background": backgroundColor`). The CSS Module consumes those variables.
 - Express boolean/enum variants with **`data-*` attributes** (`data-size`, `data-shadow`, `data-border`, `data-disabled`) and style them with attribute selectors.
@@ -76,17 +76,12 @@ src/
 ├── app/                       # routes (App Router)
 │   ├── layout.tsx             # fonts (Instrument Sans, Cormorant Garamond), Navbar, Footer, SmoothScrollProvider, global CSS
 │   ├── page.tsx               # landing: hero + ComponentShowcase
-│   ├── extras/                # optional add-ons: index + light/ (LightSource playground, source, usage) + materials/ (Onyx and Ivory finishes); /foundations/* redirects here
-│   ├── demo/                  # Noct, a demo lighting app built with Calarys
 │   ├── collections/, journal/, privacy/, terms/  # simple PageIntro pages
 │   └── components/
 │       ├── page.tsx           # explorer: list + search + category filter
 │       └── [id]/page.tsx      # Preview / Code / Usage tabs (generateStaticParams, dynamicParams = false)
 ├── features/
 │   ├── component-docs/        # ComponentTabs (client), ComponentSource, ComponentUsage, getComponentSource (reads packages/ui at build)
-│   ├── demo/                  # LightingApp (Noct)
-│   ├── extras/light/          # LightSource definition, demo and playground (outside the component registry)
-│   ├── materials/             # MaterialsShowcase
 │   ├── explorer/              # ComponentExplorer, ExplorerSearch (client), ComponentCard, utils (toExplorerItems, matchesSearch)
 │   ├── playground/            # ComponentPlayground (client) + types/playground.ts (defineComponent, control types)
 │   └── search/                # CommandPalette (⌘K / Ctrl+K native <dialog>) + useShortcutLabel
@@ -100,9 +95,9 @@ src/
     └── styles/                # globals.css, tokens.css (Tailwind v4 @theme + site colors)
 ```
 
-Data flow: `component-registry.ts` is the single source of truth. `/components` lists `getComponentDefinitions()`; `/components/[id]` validates the id with `isComponentId`, and renders `ComponentTabs`: **Preview** is `ComponentPlaygroundLoader`, which lazy loads `registry/<id>/<id>-playground.tsx` so each page only ships its own definition; that file renders `ComponentPlayground` with the definition (holds the config state, renders form controls from `definition.controls`, previews via `definition.renderConfig(config)` and shows `definition.generateCodeFromConfig(config)`), **Code** shows the files of `packages/ui/src/components/<id>/` read with `getComponentSource(id)` at build time (`getComponentSource(id, "extras")` reads `src/extras/<id>/` for `/extras/light`), and **Usage** shows the import, the default example and the `props` table.
+Data flow: `component-registry.ts` is the single source of truth. `/components` lists `getComponentDefinitions()`; `/components/[id]` validates the id with `isComponentId`, and renders `ComponentTabs`: **Preview** is `ComponentPlaygroundLoader`, which lazy loads `registry/<id>/<id>-playground.tsx` so each page only ships its own definition; that file renders `ComponentPlayground` with the definition (holds the config state, renders form controls from `definition.controls`, previews via `definition.renderConfig(config)` and shows `definition.generateCodeFromConfig(config)`), **Code** shows the files of `packages/ui/src/components/<id>/` read with `getComponentSource(id)` at build time (`getComponentSource(id, "extras")` reads `src/extras/<id>/`), and **Usage** shows the import, the default example and the `props` table.
 
-`defineComponent<TConfig>()` (in `features/playground/types/playground.ts`) takes `{ id, name, exportName, description, version, category, tags, props, defaultConfig, controls, render, generateCode }` (`props` is the documentation table shown in the Usage tab). Control types: `range` (min/max/step/suffix), `color`, `toggle`, `select` (options). `TConfig` values must be `string | number | boolean`. Categories: `buttons | cards | controls | navigation | text | effects`.
+`defineComponent<TConfig>()` (in `features/playground/types/playground.ts`) takes `{ id, name, exportName, description, version, category, tags, props, defaultConfig, controls, render, generateCode }` (`props` is the documentation table shown in the Usage tab). Control types: `range` (min/max/step/suffix), `color`, `toggle`, `select` (options). `TConfig` values must be `string | number | boolean`. Categories: `buttons | cards | controls | navigation | text | effects | ai`.
 
 The root layout passes `toExplorerItems(getComponentDefinitions())` to `Navbar`, which renders the `CommandPalette`. Client components must import explorer **types/utils by path** (not the `@/features/explorer` barrel) so the registry is not pulled into the client bundle.
 
@@ -114,7 +109,7 @@ Path alias: `@/*` → `apps/docs/src/*`. Styling in the docs app mixes CSS Modul
 
 1. `packages/ui/src/components/<name>/` (folder name **must equal the registry id** — the Code tab reads it) with `<name>.tsx`, `<name>.module.css`, `index.ts`; add `export * from "./<name>";` to `packages/ui/src/components/index.ts`.
 2. `apps/docs/src/registry/<name>/definition.tsx` using `defineComponent<Config>()`; set `exportName`, document every prop in `props`, keep `defaultConfig` in sync with the component defaults and make `generateCode` reproduce every prop.
-3. If the preview needs content or a client boundary, add `<name>-demo.tsx` next to the definition (see `spotlight-card-demo.tsx`, `toggle-demo.tsx`).
+3. If the preview needs content or a client boundary, add `<name>-demo.tsx` next to the definition (see `thinking-indicator-demo.tsx`).
 4. `apps/docs/src/registry/<name>/index.ts` re-exports the definition; register it in `component-registry.ts` (key must equal `id`).
 5. Add `apps/docs/src/registry/<name>/<name>-playground.tsx` (`"use client"`, renders `<ComponentPlayground definition={…} />`) and a `dynamic()` entry for it in `component-playgrounds.tsx` (typed `Record<ComponentId, …>`, so a missing entry fails typecheck).
 6. Optionally add it to the landing `ComponentShowcase` in `apps/docs/src/app/page.tsx`.

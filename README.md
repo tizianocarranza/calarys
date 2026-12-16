@@ -2,25 +2,23 @@
 
 > Designed with intention.
 
-Calarys is a small, curated library of premium, interaction-focused React components, paired with a documentation site where every component can be explored, tuned live and copied as code.
+Calarys is a small, curated library of React components for AI interfaces, paired with a documentation site where every component can be explored, tuned live and copied as code.
 
-Each component is built around one carefully crafted interaction — a button that is pulled toward the cursor, a card lit by a spotlight that follows the pointer, a toggle with a tactile, springy thumb — and exposes its look and feel through a small set of typed props.
+Each component answers one moment of working with an AI (waiting for it to think, approving what it will do, trusting what it says) with a deliberate design decision, and exposes its look and feel through a small set of typed props.
 
 ## Components
 
 | Component | Category | Description |
 | --- | --- | --- |
-| `MagneticButton` | buttons | A button that is magnetically attracted to the cursor within a configurable radius. |
-| `SpotlightCard` | cards | A card with a soft radial spotlight that follows the pointer. |
-| `Toggle` | controls | An accessible switch (native checkbox) with smooth transitions, three sizes and custom colors. |
+| `ThinkingIndicator` | ai | A thousand points that show an AI at work: a knot while it thinks and searches, a crystal while it compares, the first words of the answer when it is done. |
 
 See [`packages/ui/README.md`](packages/ui/README.md) for the full props reference.
 
 ### Extras
 
-Optional layers on top of the components, imported separately so nothing depends on them:
+Optional layers, imported separately so nothing depends on them:
 
-- **Light** (`@calarys/ui/light`): wrap a section in `LightSource` and the components inside shade themselves from one pointer-driven light. With a `finish` (`onyx` or `ivory`) they also take curated materials. Without it they keep their plain look.
+- **Light** (`@calarys/ui/light`): `LightSource` and `useLight`, one pointer-driven light that components can opt into, with optional `onyx` and `ivory` finishes. No current component uses it and the docs site no longer has a page for it.
 
 ## Tech stack
 
@@ -68,15 +66,14 @@ import "@calarys/ui/styles.css";
 ```
 
 ```tsx
-import { MagneticButton, SpotlightCard, Toggle } from "@calarys/ui";
+import { ThinkingIndicator } from "@calarys/ui";
 
-<MagneticButton radius={140} strength={0.35}>Get started</MagneticButton>
-
-<SpotlightCard spotlightColor="#fff3c4" shadow>
-  <h3>Timeless design</h3>
-</SpotlightCard>
-
-<Toggle size="lg" defaultChecked onChange={(checked) => console.log(checked)} />
+<ThinkingIndicator
+  status="searching"
+  label="Searching 4 sources"
+  answer="CSS first"
+  onStop={() => controller.abort()}
+/>
 ```
 
 ## Documentation

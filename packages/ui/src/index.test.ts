@@ -5,7 +5,7 @@ import * as light from "./extras/light-source";
 
 describe("package entry points", () => {
   it("keeps the light out of the root export", () => {
-    expect(root).toHaveProperty("MagneticButton");
+    expect(root).toHaveProperty("ThinkingIndicator");
     expect(root).not.toHaveProperty("LightSource");
     expect(root).not.toHaveProperty("useLight");
   });

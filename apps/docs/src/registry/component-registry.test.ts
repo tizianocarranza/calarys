@@ -12,7 +12,7 @@ const entries = Object.entries(componentRegistry);
 
 describe("component registry", () => {
   it("validates component ids", () => {
-    expect(isComponentId("toggle")).toBe(true);
+    expect(isComponentId("thinking-indicator")).toBe(true);
     expect(isComponentId("does-not-exist")).toBe(false);
   });
 

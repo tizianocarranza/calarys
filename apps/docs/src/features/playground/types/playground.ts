@@ -75,7 +75,8 @@ export type ComponentCategory =
   | "controls"
   | "navigation"
   | "text"
-  | "effects";
+  | "effects"
+  | "ai";
 
 export type ComponentPropDoc = {
   name: string;

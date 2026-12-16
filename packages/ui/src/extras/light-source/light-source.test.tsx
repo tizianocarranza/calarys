@@ -1,8 +1,18 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { Toggle } from "../../components/toggle";
-import { LightSource } from "./light-source";
+import { useRef } from "react";
+
+import { LightSource, useLight } from "./light-source";
+
+// A minimal lit element, standing in for a component that opts into light.
+function LitLabel() {
+  const ref = useRef<HTMLLabelElement>(null);
+
+  useLight(ref);
+
+  return <label ref={ref}>Lit</label>;
+}
 
 let frames: FrameRequestCallback[] = [];
 
@@ -53,7 +63,7 @@ describe("LightSource", () => {
   it("lights components inside it", () => {
     const { container } = render(
       <LightSource>
-        <Toggle />
+        <LitLabel />
       </LightSource>,
     );
 
@@ -61,7 +71,7 @@ describe("LightSource", () => {
   });
 
   it("leaves components outside it unlit", () => {
-    const { container } = render(<Toggle />);
+    const { container } = render(<LitLabel />);
 
     expect(container.querySelector("label")).not.toHaveAttribute("data-lit");
   });
@@ -69,7 +79,7 @@ describe("LightSource", () => {
   it("writes the light position, direction and proximity on lit elements", () => {
     const { container } = render(
       <LightSource reach={100}>
-        <Toggle />
+        <LitLabel />
       </LightSource>,
     );
 
@@ -90,7 +100,7 @@ describe("LightSource", () => {
   it("dims when the pointer leaves the window", () => {
     const { container } = render(
       <LightSource reach={100}>
-        <Toggle />
+        <LitLabel />
       </LightSource>,
     );
 
