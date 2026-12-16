@@ -8,11 +8,25 @@ export default async function Home() {
 
   return (
     <main className={styles.page}>
-      <p className={styles.intro}>
-        Notes on software engineering and interface design.
-      </p>
+      <header className={styles.hero}>
+        <h1 className={styles.title}>
+          Designed
+          <br />
+          with intention.
+        </h1>
 
-      <PostList posts={posts} />
+        <p className={styles.lead}>
+          Notes on software engineering and interface design.
+        </p>
+      </header>
+
+      <section aria-labelledby="posts" className={styles.posts}>
+        <h2 id="posts" className={styles.sectionLabel}>
+          Posts
+        </h2>
+
+        <PostList posts={posts} />
+      </section>
     </main>
   );
 }

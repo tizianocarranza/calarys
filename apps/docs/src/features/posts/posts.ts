@@ -8,9 +8,11 @@ export type PostMetadata = {
 
 export type Post = PostMetadata & {
   slug: string;
+  readingMinutes: number;
 };
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const WORDS_PER_MINUTE = 220;
 
 /** Checks the `metadata` a post exports, so a typo fails the build. */
 export function assertPostMetadata(
@@ -67,11 +69,22 @@ export function sortPosts<T extends Pick<Post, "date" | "title">>(
   );
 }
 
-/** "2026-12-16" → "Dec 16, 2026", independent of the time zone. */
+/** Minutes to read an MDX source, ignoring imports, exports and tags. */
+export function getReadingMinutes(source: string): number {
+  const text = source
+    .replace(/^(import|export)\s[\s\S]*?(;|\n\n)/gm, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#*_`>[\]()-]/g, " ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+/** "2026-12-16" → "December 16, 2026", independent of the time zone. */
 export function formatPostDate(date: string): string {
   return new Intl.DateTimeFormat("en-US", {
     day: "numeric",
-    month: "short",
+    month: "long",
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));

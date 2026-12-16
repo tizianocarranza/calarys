@@ -16,13 +16,17 @@ export function PostList({ posts }: PostListProps) {
   return (
     <ol className={styles.list}>
       {posts.map((post) => (
-        <li key={post.slug}>
+        <li key={post.slug} className={styles.item}>
           <Link href={`/blog/${post.slug}`} className={styles.link}>
+            <span className={styles.meta}>
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{post.readingMinutes} min</span>
+            </span>
+
             <span className={styles.title}>{post.title}</span>
 
-            <time className={styles.date} dateTime={post.date}>
-              {formatPostDate(post.date)}
-            </time>
+            <span className={styles.description}>{post.description}</span>
           </Link>
         </li>
       ))}

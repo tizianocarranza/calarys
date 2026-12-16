@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   assertPostMetadata,
   formatPostDate,
+  getReadingMinutes,
   sortPosts,
 } from "./posts";
 
@@ -48,9 +49,22 @@ describe("sortPosts", () => {
   });
 });
 
+describe("getReadingMinutes", () => {
+  it("never returns less than one minute", () => {
+    expect(getReadingMinutes("Hello.")).toBe(1);
+  });
+
+  it("counts prose words, not the metadata export", () => {
+    const words = Array.from({ length: 660 }, () => "word").join(" ");
+    const source = `export const metadata = {\n  title: "x",\n};\n\n${words}`;
+
+    expect(getReadingMinutes(source)).toBe(3);
+  });
+});
+
 describe("formatPostDate", () => {
   it("formats in English without shifting the day", () => {
-    expect(formatPostDate("2026-12-16")).toBe("Dec 16, 2026");
+    expect(formatPostDate("2026-12-16")).toBe("December 16, 2026");
   });
 });
 

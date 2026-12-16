@@ -1,7 +1,7 @@
-import { readdir } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
-import { type Post, assertPostMetadata, sortPosts } from "./posts";
+import { type Post, assertPostMetadata, getReadingMinutes, sortPosts } from "./posts";
 
 const POSTS_DIR = path.join(process.cwd(), "src/content/posts");
 
@@ -18,11 +18,18 @@ export async function getPostSlugs(): Promise<string[]> {
 }
 
 export async function getPost(slug: string): Promise<Post> {
-  const mod = await import(`@/content/posts/${slug}.mdx`);
+  const [source, mod] = await Promise.all([
+    readFile(path.join(POSTS_DIR, `${slug}.mdx`), "utf8"),
+    import(`@/content/posts/${slug}.mdx`),
+  ]);
 
   assertPostMetadata(slug, mod.metadata);
 
-  return { ...mod.metadata, slug };
+  return {
+    ...mod.metadata,
+    slug,
+    readingMinutes: getReadingMinutes(source),
+  };
 }
 
 /** Every post, newest first. */

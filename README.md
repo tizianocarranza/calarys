@@ -20,8 +20,8 @@ calarys/
 │   └── src/
 │       ├── app/               # routes: / (post list), /blog/[slug], /privacy, /terms
 │       ├── content/posts/     # one .mdx file per post, plus _template.mdx
-│       ├── features/posts/    # metadata validation, sorting, dates, post list
-│       ├── shared/            # Header, Footer, PageIntro, global styles
+│       ├── features/posts/    # metadata validation, sorting, reading time, dates, post list
+│       ├── shared/            # Navbar, Footer, PageIntro, global styles
 │       └── mdx-components.tsx # how MDX elements render
 └── .github/workflows/ci.yml   # lint, typecheck, test and build on every PR
 ```

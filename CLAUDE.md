@@ -4,7 +4,7 @@ Guidance for Claude Code (and other agents) working in this repository.
 
 ## Project overview
 
-Calarys is a blog of notes on software engineering and interface design, written in English. The tone is minimal and professional. Posts are MDX, so they can embed code and interactive React demos. (It used to be a React component library; that code lives in git history.)
+Calarys is a blog of notes on software engineering and interface design, written in English. The copy is professional and impersonal. Posts are MDX, so they can embed code and interactive React demos. (It used to be a React component library; that code lives in git history.)
 
 **The writing is the author's.** The point of the blog is that the author learns by explaining. Do not write, rewrite or "improve" post content unless explicitly asked; help with the site, demos, review questions and fixes instead.
 
@@ -36,20 +36,19 @@ Check `apps/docs/node_modules/next/dist/docs/` before relying on Next.js APIs fr
 ```
 apps/docs/src/
 ├── app/
-│   ├── layout.tsx            # fonts (Instrument Sans, Cormorant Garamond), Header, Footer, SmoothScrollProvider
-│   ├── page.tsx              # home: one-line intro + PostList of every post
+│   ├── layout.tsx            # fonts (Instrument Sans, Cormorant Garamond), Navbar, Footer, SmoothScrollProvider
+│   ├── page.tsx              # home: hero + PostList of every post
 │   ├── blog/[slug]/page.tsx  # one post (generateStaticParams, dynamicParams = false)
 │   └── privacy/, terms/      # PageIntro pages
 ├── content/posts/<slug>.mdx  # posts; each exports `metadata` { title, description, date "YYYY-MM-DD", tags? }; _template.mdx is never published
 ├── features/posts/
-│   ├── posts.ts              # PostMetadata/Post types, assertPostMetadata, sortPosts, formatPostDate (pure, tested)
+│   ├── posts.ts              # PostMetadata/Post types, assertPostMetadata, sortPosts, getReadingMinutes, formatPostDate (pure, tested)
 │   ├── get-posts.ts          # server only: reads the posts folder, imports each .mdx, validates metadata (skips files starting with "_")
 │   └── components/post-list/ # list of posts on the home page
 ├── mdx-components.tsx        # required by @next/mdx: internal links via next/link, <pre> with data-lenis-prevent-horizontal
-└── shared/                   # Header, Footer, PageIntro, SmoothScrollProvider, globals.css, tokens.css
+└── shared/                   # Navbar, Footer, PageIntro, SmoothScrollProvider, globals.css, tokens.css
 ```
 
-- Every page is one centered column (`--column`, `--gutter` in `tokens.css`). Keep the design minimal: no hero sections, no decorative animation.
 - A post's slug is its file name. Keep `_template.mdx`: the dynamic post import in `get-posts.ts` needs at least one .mdx file in the folder to compile. `get-posts.ts` is the only place that touches the file system; keep logic in `posts.ts` so it can be unit tested.
 - Invalid metadata must fail the build (`assertPostMetadata`), not render a broken page.
 - Post body styles live in `app/blog/[slug]/page.module.css` under `.prose`.

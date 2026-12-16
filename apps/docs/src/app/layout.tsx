@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Cormorant_Garamond } from "next/font/google";
-import { Footer, Header } from "../shared/components";
+import { Navbar, Footer } from "../shared/components";
 import "lenis/dist/lenis.css";
 import "@/shared/styles/globals.css";
 import "@/shared/styles/tokens.css";
@@ -32,7 +32,7 @@ export default function RootLayout({
     >
       <body className="relative w-full min-h-svh flex flex-col">
         <SmoothScrollProvider>
-          <Header />
+          <Navbar />
           {children}
           <Footer />
         </SmoothScrollProvider>
