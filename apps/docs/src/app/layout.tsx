@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Cormorant_Garamond } from "next/font/google";
 import { Navbar, Footer } from "../shared/components";
 import "lenis/dist/lenis.css";
-import "@calarys/ui/styles.css";
 import "@/shared/styles/globals.css";
 import "@/shared/styles/tokens.css";
 import { SmoothScrollProvider } from "../shared/providers/smooth-scroll-provider";
-import { toExplorerItems } from "@/features/explorer";
-import { getComponentDefinitions } from "@/registry/component-registry";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -20,7 +17,8 @@ const cormorantGaramond = Cormorant_Garamond({
 });
 export const metadata: Metadata = {
   title: "Calarys",
-  description: "Designed with intention.",
+  description:
+    "Notas sobre los conceptos que voy aprendiendo, explicados con mis palabras.",
 };
 
 export default function RootLayout({
@@ -30,12 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${instrumentSans.variable} ${cormorantGaramond.variable} antialiased`}
     >
       <body className="relative w-full min-h-svh flex flex-col">
         <SmoothScrollProvider>
-          <Navbar searchItems={toExplorerItems(getComponentDefinitions())} />
+          <Navbar />
           {children}
           <Footer />
         </SmoothScrollProvider>

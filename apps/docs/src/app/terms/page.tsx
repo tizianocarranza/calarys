@@ -3,39 +3,42 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/shared/components";
 
 export const metadata: Metadata = {
-  title: "Terms — Calarys",
-  description: "Terms for using the Calarys website and components.",
+  title: "Términos — Calarys",
+  description: "Términos de uso del blog Calarys.",
 };
 
 export default function TermsPage() {
   return (
     <PageIntro
       eyebrow="Legal"
-      title="Terms"
-      description="The ground rules for using the Calarys website and the code it showcases."
+      title="Términos"
+      description="Las reglas básicas para usar Calarys y el código que aparece en sus notas."
     >
-      <h2>Using the site</h2>
+      <h2>Uso del sitio</h2>
       <p>
-        You are welcome to browse Calarys, experiment in the playground and
-        copy the generated code snippets into your own projects.
+        Podés leer las notas libremente y copiar los fragmentos de código en
+        tus propios proyectos.
       </p>
 
-      <h2>No warranty</h2>
+      <h2>Sin garantía</h2>
       <p>
-        Components and code are provided &quot;as is&quot;, without warranty of any
-        kind. You are responsible for testing them in your own context.
+        El contenido y el código se ofrecen &quot;tal cual&quot;, sin garantía
+        de ningún tipo. Probalos en tu propio contexto antes de usarlos.
       </p>
 
-      <h2>Changes</h2>
+      <h2>Cambios</h2>
       <p>
-        These terms may be updated as the project evolves. The current version
-        is always available on this page.
+        Estos términos pueden actualizarse con el proyecto. La versión vigente
+        siempre está en esta página.
       </p>
 
-      <h2>Contact</h2>
+      <h2>Contacto</h2>
       <p>
-        Reach out through the project&apos;s{" "}
-        <a href="https://github.com/tizianocarranza/calarys">GitHub repository</a>.
+        Escribí a través del{" "}
+        <a href="https://github.com/tizianocarranza/calarys">
+          repositorio en GitHub
+        </a>
+        .
       </p>
     </PageIntro>
   );
