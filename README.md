@@ -72,7 +72,6 @@ import { ThinkingIndicator } from "@calarys/ui";
   status="searching"
   label="Searching 4 sources"
   answer="CSS first"
-  onStop={() => controller.abort()}
 />
 ```
 

@@ -11,7 +11,6 @@ export type ThinkingIndicatorConfig = {
   color: string;
   accentColor: string;
   interactive: boolean;
-  showElapsed: boolean;
 };
 
 export const thinkingIndicatorDefinition =
@@ -43,7 +42,7 @@ export const thinkingIndicatorDefinition =
         name: "label",
         type: "string",
         description:
-          "The current step in words, announced politely to screen readers.",
+          "The current step in words. Announced politely to screen readers and never shown: the component is only the figure.",
       },
       {
         name: "answer",
@@ -57,7 +56,7 @@ export const thinkingIndicatorDefinition =
         type: '"full" | "inline"',
         defaultValue: '"full"',
         description:
-          "full is the centerpiece; inline is a 28px figure beside the label, for chats and buttons.",
+          "full is the centerpiece; inline is a 28px figure to place beside your own text, in chats and buttons.",
       },
       {
         name: "size",
@@ -69,7 +68,8 @@ export const thinkingIndicatorDefinition =
         name: "color",
         type: "string",
         defaultValue: '"#ffd6aa"',
-        description: "Color of the points (hex).",
+        description:
+          "Color of the points (hex). Light colors glow on dark surfaces; on light surfaces use a darker one, like #c8641a.",
       },
       {
         name: "accentColor",
@@ -86,30 +86,6 @@ export const thinkingIndicatorDefinition =
           "The pointer pushes nearby points away with a small ripple. The figure itself never tilts.",
       },
       {
-        name: "showElapsed",
-        type: "boolean",
-        defaultValue: "true",
-        description: "Show the seconds elapsed once the wait passes 10 s.",
-      },
-      {
-        name: "onStop",
-        type: "() => void",
-        description:
-          "When set, a stop button appears after 30 s with no answer.",
-      },
-      {
-        name: "stopLabel",
-        type: "string",
-        defaultValue: '"Stop"',
-        description: "Text of the stop button.",
-      },
-      {
-        name: "slowLabel",
-        type: "string",
-        defaultValue: '"Taking longer than usual"',
-        description: "Note shown after 30 s (full variant).",
-      },
-      {
         name: "className",
         type: "string",
         description: "Extra class for the root element.",
@@ -122,10 +98,11 @@ export const thinkingIndicatorDefinition =
       answer: "CSS first",
       variant: "full",
       size: 320,
-      color: "#ffd6aa",
-      accentColor: "#ffaf55",
+      // The site is light, so the preview starts with the colors for light
+      // surfaces; the component defaults are the ones for dark surfaces.
+      color: "#c8641a",
+      accentColor: "#a84a00",
       interactive: true,
-      showElapsed: true,
     },
 
     controls: [
@@ -178,11 +155,6 @@ export const thinkingIndicatorDefinition =
         label: "Pointer ripple",
         type: "toggle",
       },
-      {
-        key: "showElapsed",
-        label: "Show elapsed time",
-        type: "toggle",
-      },
     ],
 
     render: (config) => <ThinkingIndicatorDemo {...config} />,
@@ -197,8 +169,6 @@ export const thinkingIndicatorDefinition =
   color="${config.color}"
   accentColor="${config.accentColor}"
   interactive={${config.interactive}}
-  showElapsed={${config.showElapsed}}
-  onStop={() => controller.abort()}
 />`;
     },
   });

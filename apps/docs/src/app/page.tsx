@@ -23,7 +23,14 @@ export default function Home() {
         items={[
           {
             id: "thinking-indicator",
-            component: <ThinkingIndicatorDemo size={360} answer="CSS first" />,
+            component: (
+              <ThinkingIndicatorDemo
+                size={360}
+                answer="CSS first"
+                color="#c8641a"
+                accentColor="#a84a00"
+              />
+            ),
           },
         ]}
       />
