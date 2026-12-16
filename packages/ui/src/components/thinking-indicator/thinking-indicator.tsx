@@ -5,7 +5,6 @@ import {
   type PointerEvent,
   useEffect,
   useRef,
-  useState,
 } from "react";
 
 import {
@@ -36,16 +35,12 @@ export type ThinkingIndicatorProps = {
   color?: string;
   accentColor?: string;
   interactive?: boolean;
-  showElapsed?: boolean;
-  onStop?: () => void;
-  stopLabel?: string;
-  slowLabel?: string;
   className?: string;
 };
 
 const INLINE_SIZE = 28;
-const SHOW_ELAPSED_AFTER = 10;
-const OFFER_STOP_AFTER = 30;
+// With no status change for this long the figure dims instead of faking progress.
+const STALL_AFTER = 30;
 const TRAVEL_SECONDS = 2.2;
 
 type Particle = {
@@ -85,7 +80,8 @@ const rgba = (c: [number, number, number], alpha: number) =>
  * a figure that rotates as one: a knot while it thinks and searches, a
  * crystal while it compares, and the first words of the answer when it is
  * done. Light runs through the points while there is real activity and
- * fades when the work stalls.
+ * fades when the work stalls. It renders only the figure: `label` is
+ * announced to screen readers and never shown.
  */
 export function ThinkingIndicator({
   status = "thinking",
@@ -96,10 +92,6 @@ export function ThinkingIndicator({
   color = "#ffd6aa",
   accentColor = "#ffaf55",
   interactive = true,
-  showElapsed = true,
-  onStop,
-  stopLabel = "Stop",
-  slowLabel = "Taking longer than usual",
   className,
 }: ThinkingIndicatorProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -112,7 +104,6 @@ export function ThinkingIndicator({
     accent: parseHexColor(accentColor, [255, 175, 85]),
     statusChangedAt: -1,
   });
-  const [elapsed, setElapsed] = useState(0);
 
   const done = status === "done";
   const pixelSize = variant === "inline" ? INLINE_SIZE : size;
@@ -130,17 +121,6 @@ export function ThinkingIndicator({
     live.tint = parseHexColor(color, [255, 214, 170]);
     live.accent = parseHexColor(accentColor, [255, 175, 85]);
   }, [status, answer, interactive, color, accentColor]);
-
-  useEffect(() => {
-    if (done) return;
-
-    const startedAt = Date.now();
-    const timer = window.setInterval(() => {
-      setElapsed(Math.floor((Date.now() - startedAt) / 1000));
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, [done]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -231,7 +211,7 @@ export function ThinkingIndicator({
       const searching = live.status === "searching";
       const comparing = live.status === "comparing";
       const sinceChange = now - live.statusChangedAt;
-      const stalled = !isDone && sinceChange > OFFER_STOP_AFTER;
+      const stalled = !isDone && sinceChange > STALL_AFTER;
       const awake = isDone ? 0 : 1;
 
       const next = pickFigure();
@@ -469,9 +449,6 @@ export function ThinkingIndicator({
     pointerRef.current.inside = false;
   };
 
-  const showTime = showElapsed && !done && elapsed >= SHOW_ELAPSED_AFTER;
-  const slow = !done && elapsed >= OFFER_STOP_AFTER;
-
   return (
     <div
       className={[styles.root, className].filter(Boolean).join(" ")}
@@ -496,23 +473,9 @@ export function ThinkingIndicator({
         aria-hidden="true"
       />
 
-      <div className={styles.status} role="status">
-        {label ? <span className={styles.label}>{label}</span> : null}
-
-        {showTime ? (
-          <span className={styles.elapsed}>{elapsed} s</span>
-        ) : null}
-
-        {slow && variant === "full" ? (
-          <span className={styles.slow}>{slowLabel}</span>
-        ) : null}
-
-        {slow && onStop ? (
-          <button type="button" className={styles.stop} onClick={onStop}>
-            {stopLabel}
-          </button>
-        ) : null}
-      </div>
+      <span className={styles.status} role="status">
+        {label}
+      </span>
     </div>
   );
 }

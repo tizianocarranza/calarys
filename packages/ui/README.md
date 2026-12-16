@@ -25,22 +25,18 @@ All components are client components (`"use client"`).
 
 Shows an AI at work. A thousand identical points draw a figure that only moves as a whole: a knot while it thinks and searches (searching loosens it), a crystal while it compares (comparing tightens it), and, when `status` becomes `"done"`, the points travel to write the first words of `answer` (or gather into one point without it). Pulses of light run along the figure and distant points flash in pairs while there is real activity; when nothing changes for 30 s it dims instead of faking progress. The pointer pushes nearby points away with a small ripple. With `prefers-reduced-motion` the figure stays still and changes instantly.
 
-It draws on a `<canvas>`. Light colors are blended additively and look best on dark surfaces; on light surfaces pass dark colors.
+It renders only the figure, with no background, text or buttons: show the step, elapsed time or a stop action in your own UI. It draws on a `<canvas>`. Light colors are blended additively and look best on dark surfaces; on light surfaces pass dark colors.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `status` | `"thinking" \| "searching" \| "comparing" \| "done"` | `"thinking"` | What the AI is doing; each change sends the points to a new figure. |
-| `label` | `string` | — | The current step in words, announced politely (`role="status"`). |
+| `label` | `string` | — | The current step in words, announced politely (`role="status"`) and never shown. |
 | `answer` | `string` | `""` | First words of the answer, written by the points when done. |
-| `variant` | `"full" \| "inline"` | `"full"` | `inline` is a 28px figure beside the label, for chats and buttons. |
+| `variant` | `"full" \| "inline"` | `"full"` | `inline` is a 28px figure to place beside your own text. |
 | `size` | `number` | `320` | Figure size in px (full variant). |
 | `color` | `string` | `"#ffd6aa"` | Point color (hex). |
 | `accentColor` | `string` | `"#ffaf55"` | Color of points lit by activity (hex). |
 | `interactive` | `boolean` | `true` | Pointer ripple on nearby points. |
-| `showElapsed` | `boolean` | `true` | Show elapsed seconds after 10 s. |
-| `onStop` | `() => void` | — | When set, a stop button appears after 30 s. |
-| `stopLabel` | `string` | `"Stop"` | Stop button text. |
-| `slowLabel` | `string` | `"Taking longer than usual"` | Note shown after 30 s. |
 | `className` | `string` | — | Extra class for the root. |
 
 The root exposes `data-status`, `data-variant`, `aria-busy` and the CSS variables `--thinking-size`, `--thinking-color` and `--thinking-accent`.

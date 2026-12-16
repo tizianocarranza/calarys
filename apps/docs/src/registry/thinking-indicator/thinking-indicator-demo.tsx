@@ -7,12 +7,7 @@ import {
 } from "@calarys/ui";
 import { useEffect, useState } from "react";
 
-import styles from "./thinking-indicator-demo.module.css";
-
-type ThinkingIndicatorDemoProps = Omit<
-  ThinkingIndicatorProps,
-  "label" | "onStop"
-> & {
+type ThinkingIndicatorDemoProps = Omit<ThinkingIndicatorProps, "label"> & {
   simulate?: boolean;
 };
 
@@ -59,8 +54,6 @@ export function ThinkingIndicatorDemo({
   const current = simulate ? simulated : status;
 
   return (
-    <div className={styles.stage}>
-      <ThinkingIndicator {...props} status={current} label={labels[current]} />
-    </div>
+    <ThinkingIndicator {...props} status={current} label={labels[current]} />
   );
 }
