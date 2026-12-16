@@ -3,34 +3,40 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/shared/components";
 
 export const metadata: Metadata = {
-  title: "Privacidad — Calarys",
-  description: "Cómo maneja Calarys tus datos.",
+  title: "Privacy — Calarys",
+  description: "How Calarys handles your data.",
 };
 
 export default function PrivacyPage() {
   return (
     <PageIntro
       eyebrow="Legal"
-      title="Privacidad"
-      description="Calarys es un blog para leer. No está hecho para juntar datos sobre vos."
+      title="Privacy"
+      description="Calarys is a blog. It is built to be read, not to collect data about you."
     >
-      <h2>Qué datos se recopilan</h2>
+      <h2>Information we collect</h2>
       <p>
-        Calarys no pide datos personales, no usa cuentas y no instala cookies
-        de seguimiento ni de publicidad.
+        Calarys does not ask for personal information, does not use accounts
+        and does not set tracking or advertising cookies.
       </p>
 
       <h2>Hosting</h2>
       <p>
-        Como cualquier sitio web, el proveedor de hosting puede procesar datos
-        técnicos estándar de cada pedido (como la dirección IP y el navegador)
-        para servir las páginas y mantener el servicio seguro.
+        Like any website, the hosting provider may process standard technical
+        request data (such as IP address and browser type) to deliver pages
+        and keep the service secure.
       </p>
 
-      <h2>Cambios</h2>
+      <h2>Changes</h2>
       <p>
-        Esta política puede actualizarse con el proyecto. La versión vigente
-        siempre está en esta página.
+        If this policy changes, the updated version will be published on this
+        page.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about privacy can be raised on the project&apos;s{" "}
+        <a href="https://github.com/tizianocarranza/calarys">GitHub repository</a>.
       </p>
     </PageIntro>
   );

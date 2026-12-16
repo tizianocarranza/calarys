@@ -1,0 +1,40 @@
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: var(--column);
+  margin-inline: auto;
+  padding: 3rem var(--gutter) 0;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.link {
+  color: var(--muted);
+  font-size: 0.875rem;
+
+  transition: color 200ms ease;
+}
+
+.link:hover {
+  color: var(--foreground);
+}
+
+.logo:focus-visible,
+.link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

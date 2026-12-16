@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Cormorant_Garamond } from "next/font/google";
-import { Navbar, Footer } from "../shared/components";
+import { Footer, Header } from "../shared/components";
 import "lenis/dist/lenis.css";
 import "@/shared/styles/globals.css";
 import "@/shared/styles/tokens.css";
@@ -17,8 +17,7 @@ const cormorantGaramond = Cormorant_Garamond({
 });
 export const metadata: Metadata = {
   title: "Calarys",
-  description:
-    "Notas sobre los conceptos que voy aprendiendo, explicados con mis palabras.",
+  description: "Notes on software engineering and interface design.",
 };
 
 export default function RootLayout({
@@ -28,12 +27,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="en"
       className={`${instrumentSans.variable} ${cormorantGaramond.variable} antialiased`}
     >
       <body className="relative w-full min-h-svh flex flex-col">
         <SmoothScrollProvider>
-          <Navbar />
+          <Header />
           {children}
           <Footer />
         </SmoothScrollProvider>
