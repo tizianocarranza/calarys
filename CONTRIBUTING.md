@@ -1,16 +1,16 @@
-# Contribuir
+# Contributing
 
-Calarys es un blog personal, así que el contenido lo escribe su autor. Igual son bienvenidos los arreglos: erratas, errores en el código de una nota, accesibilidad o bugs del sitio.
+Calarys is a blog, so its posts are written by its author. Fixes are welcome: typos, mistakes in a post's code, accessibility issues or site bugs.
 
-## Flujo
+## Workflow
 
-1. Creá una rama desde `main`: `fix/…`, `feat/…`, `docs/…`, `chore/…` o `post/…` para una nota nueva.
-2. Antes de abrir el PR corré:
+1. Branch from `main`: `fix/…`, `feat/…`, `docs/…`, `chore/…`, or `post/…` for a new post.
+2. Before opening a PR, run:
 
    ```bash
    pnpm lint && pnpm typecheck && pnpm test && pnpm build
    ```
 
-3. Usá commits convencionales (`fix: …`, `feat: …`, `post: …`) y abrí el PR contra `main`. La CI corre los mismos cuatro comandos.
+3. Use conventional commits (`fix: …`, `feat: …`, `post: …`) and open the PR against `main`. CI runs the same four commands.
 
-Para agregar una nota, seguí la sección "Escribir una nota" del [README](README.md).
+To add a post, follow "Writing a post" in the [README](README.md).

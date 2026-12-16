@@ -16,8 +16,8 @@ describe("assertPostMetadata", () => {
   it("accepts complete metadata", () => {
     expect(() =>
       assertPostMetadata("ok", {
-        title: "Título",
-        description: "Descripción",
+        title: "Title",
+        description: "Description",
         date: "2026-12-16",
         tags: ["meta"],
       }),
@@ -51,11 +51,11 @@ describe("sortPosts", () => {
 
 describe("getReadingMinutes", () => {
   it("never returns less than one minute", () => {
-    expect(getReadingMinutes("Hola.")).toBe(1);
+    expect(getReadingMinutes("Hello.")).toBe(1);
   });
 
   it("counts prose words, not the metadata export", () => {
-    const words = Array.from({ length: 660 }, () => "palabra").join(" ");
+    const words = Array.from({ length: 660 }, () => "word").join(" ");
     const source = `export const metadata = {\n  title: "x",\n};\n\n${words}`;
 
     expect(getReadingMinutes(source)).toBe(3);
@@ -63,22 +63,24 @@ describe("getReadingMinutes", () => {
 });
 
 describe("formatPostDate", () => {
-  it("formats in Spanish without shifting the day", () => {
-    expect(formatPostDate("2026-12-16")).toBe("16 de diciembre de 2026");
+  it("formats in English without shifting the day", () => {
+    expect(formatPostDate("2026-12-16")).toBe("December 16, 2026");
   });
 });
 
 describe("posts in src/content/posts", () => {
   const files = readdirSync(POSTS_DIR).filter((file) => file.endsWith(".mdx"));
 
-  it("has at least one post", () => {
-    expect(files.length).toBeGreaterThan(0);
+  it("includes the template", () => {
+    expect(files).toContain("_template.mdx");
   });
 
-  it.each(files)("%s uses a kebab-case file name and exports metadata", (file) => {
-    const source = readFileSync(path.join(POSTS_DIR, file), "utf8");
+  it("uses kebab-case file names and exports metadata in every post", () => {
+    for (const file of files) {
+      const source = readFileSync(path.join(POSTS_DIR, file), "utf8");
 
-    expect(file).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*\.mdx$/);
-    expect(source).toMatch(/^export const metadata = \{/m);
+      expect(file).toMatch(/^_?[a-z0-9]+(-[a-z0-9]+)*\.mdx$/);
+      expect(source).toMatch(/^export const metadata = \{/m);
+    }
   });
 });

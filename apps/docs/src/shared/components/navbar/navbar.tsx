@@ -12,7 +12,7 @@ export function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
-    { label: "Notas", href: "/" },
+    { label: "Posts", href: "/" },
     { label: "GitHub ↗", href: "https://github.com/tizianocarranza/calarys" },
   ];
 
@@ -46,7 +46,7 @@ export function Navbar() {
         <button
           className={styles.menuButton}
           type="button"
-          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={handleMenuClick}
         >
@@ -74,7 +74,7 @@ export function Navbar() {
             </div>
 
             <div className={styles.menuFooter}>
-              <span>Aprender en voz alta.</span>
+              <span>Designed with intention.</span>
               <span>© 2026</span>
             </div>
           </div>

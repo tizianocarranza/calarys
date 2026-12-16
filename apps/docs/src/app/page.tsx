@@ -10,20 +10,19 @@ export default async function Home() {
     <main className={styles.page}>
       <header className={styles.hero}>
         <h1 className={styles.title}>
-          Aprender
+          Designed
           <br />
-          en voz alta.
+          with intention.
         </h1>
 
         <p className={styles.lead}>
-          Notas sobre los conceptos que voy aprendiendo, explicados con mis
-          palabras.
+          Notes on software engineering and interface design.
         </p>
       </header>
 
-      <section aria-labelledby="notas" className={styles.posts}>
-        <h2 id="notas" className={styles.sectionLabel}>
-          Notas
+      <section aria-labelledby="posts" className={styles.posts}>
+        <h2 id="posts" className={styles.sectionLabel}>
+          Posts
         </h2>
 
         <PostList posts={posts} />

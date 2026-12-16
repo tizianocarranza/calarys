@@ -47,13 +47,13 @@ export default async function PostPage({ params }: PostPageProps) {
       <article>
         <header className={styles.header}>
           <Link href="/" className={styles.back}>
-            ← Notas
+            ← Posts
           </Link>
 
           <p className={styles.meta}>
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span aria-hidden="true">·</span>
-            <span>{post.readingMinutes} min de lectura</span>
+            <span>{post.readingMinutes} min read</span>
           </p>
 
           <h1 className={styles.title}>{post.title}</h1>

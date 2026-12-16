@@ -10,7 +10,7 @@ type PostListProps = {
 
 export function PostList({ posts }: PostListProps) {
   if (posts.length === 0) {
-    return <p className={styles.empty}>Todavía no hay notas publicadas.</p>;
+    return <p className={styles.empty}>No posts yet.</p>;
   }
 
   return (

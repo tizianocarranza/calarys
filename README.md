@@ -1,34 +1,32 @@
 # Calarys
 
-> Aprender en voz alta.
+Notes on software engineering and interface design.
 
-Calarys es un blog personal: notas sobre los conceptos que voy aprendiendo, explicados con mis palabras. Cada nota sale de algo que quise entender de verdad, y puede llevar código o demos interactivas adentro.
-
-Antes era una librería de componentes de React. Ese código quedó en el historial de git.
+Calarys is a blog built with Next.js. Posts are MDX, so they can include code and interactive React demos. (It started as a React component library; that code lives in git history.)
 
 ## Stack
 
 - **Next.js 16** (App Router), **React 19**, **TypeScript 5** (strict)
-- **MDX** (`@next/mdx`) para las notas
-- **CSS Modules** + **Tailwind CSS v4** (layout), **Lenis** para el scroll suave
+- **MDX** via `@next/mdx`
+- **CSS Modules**, **Tailwind CSS v4** (layout), **Lenis** smooth scrolling
 - **Vitest** + Testing Library
-- **pnpm** (`pnpm@10.24.0`), deploy en Vercel
+- **pnpm** (`pnpm@10.24.0`), deployed on Vercel
 
-## Estructura
+## Structure
 
 ```
 calarys/
-├── apps/docs/                 # el blog (paquete @calarys/blog; la carpeta conserva su nombre por Vercel)
+├── apps/docs/                 # the blog (package @calarys/blog; the folder keeps its name for Vercel)
 │   └── src/
-│       ├── app/               # rutas: / (lista de notas), /blog/[slug], /privacy, /terms
-│       ├── content/posts/     # una nota por archivo .mdx
-│       ├── features/posts/    # metadata, orden, tiempo de lectura, lista de notas
-│       ├── shared/            # Navbar, Footer, PageIntro, estilos globales
-│       └── mdx-components.tsx # cómo se renderizan los elementos de MDX
-└── .github/workflows/ci.yml   # lint, typecheck, test y build en cada PR
+│       ├── app/               # routes: / (post list), /blog/[slug], /privacy, /terms
+│       ├── content/posts/     # one .mdx file per post, plus _template.mdx
+│       ├── features/posts/    # metadata validation, sorting, reading time, dates, post list
+│       ├── shared/            # Navbar, Footer, PageIntro, global styles
+│       └── mdx-components.tsx # how MDX elements render
+└── .github/workflows/ci.yml   # lint, typecheck, test and build on every PR
 ```
 
-## Comandos
+## Commands
 
 ```bash
 pnpm install
@@ -39,26 +37,26 @@ pnpm typecheck
 pnpm test
 ```
 
-## Escribir una nota
+## Writing a post
 
-1. Creá `apps/docs/src/content/posts/<slug>.mdx` (el nombre del archivo, en kebab-case, es la URL: `/blog/<slug>`).
-2. Empezá con la metadata:
+1. Copy `apps/docs/src/content/posts/_template.mdx` to `apps/docs/src/content/posts/<slug>.mdx`. The kebab-case file name is the URL: `/blog/<slug>`.
+2. Fill in the metadata:
 
    ```mdx
    export const metadata = {
-     title: "Qué es un CRDT",
-     description: "Una frase que diga de qué trata la nota.",
+     title: "Understanding CRDTs",
+     description: "One sentence about what the post covers.",
      date: "2026-12-20", // YYYY-MM-DD
-     tags: ["sistemas"],
+     tags: ["systems"],
    };
    ```
 
-3. Escribí en Markdown. Para una demo, importá un componente de React y usalo como etiqueta:
+3. Write in Markdown. For a demo, import a React component and use it as a tag:
 
    ```mdx
-   import { MiDemo } from "./demos/mi-demo";
+   import { Demo } from "./demos/demo";
 
-   <MiDemo />
+   <Demo />
    ```
 
-La nota aparece sola en la portada, ordenada por fecha. Si a la metadata le falta un campo o la fecha está mal escrita, el build falla con un mensaje que dice qué corregir.
+The post appears on the home page automatically, newest first. Files that start with `_` are never published. If a metadata field is missing or the date is malformed, the build fails with a message that says what to fix.

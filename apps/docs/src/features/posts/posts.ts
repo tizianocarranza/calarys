@@ -80,9 +80,9 @@ export function getReadingMinutes(source: string): number {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
-/** "2026-12-16" → "16 de diciembre de 2026", independent of the time zone. */
+/** "2026-12-16" → "December 16, 2026", independent of the time zone. */
 export function formatPostDate(date: string): string {
-  return new Intl.DateTimeFormat("es-AR", {
+  return new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",

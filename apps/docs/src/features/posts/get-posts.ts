@@ -5,12 +5,15 @@ import { type Post, assertPostMetadata, getReadingMinutes, sortPosts } from "./p
 
 const POSTS_DIR = path.join(process.cwd(), "src/content/posts");
 
-/** Slugs of every post: the .mdx file names in src/content/posts. */
+/**
+ * Slugs of every published post: the .mdx file names in src/content/posts.
+ * Files that start with "_" (like _template.mdx) are never published.
+ */
 export async function getPostSlugs(): Promise<string[]> {
   const files = await readdir(POSTS_DIR);
 
   return files
-    .filter((file) => file.endsWith(".mdx"))
+    .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
     .map((file) => file.slice(0, -".mdx".length));
 }
 

@@ -13,9 +13,9 @@ export function Footer() {
         <span>© 2026 CALARYS</span>
 
         <div className={styles.legal}>
-          <Link href="/privacy">Privacidad</Link>
+          <Link href="/privacy">Privacy</Link>
           <span>•</span>
-          <Link href="/terms">Términos</Link>
+          <Link href="/terms">Terms</Link>
         </div>
       </div>
     </footer>
