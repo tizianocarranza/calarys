@@ -2,7 +2,7 @@
 
 Notes on software engineering and interface design.
 
-Calarys is a blog built with Next.js. Posts are MDX, so they can include code and interactive React demos. (It started as a React component library; that code lives in git history.)
+Calarys is a blog built with Next.js, with a React component library for AI interfaces alongside it. The blog is the main site (`/`); the library has its own section (`/components`) with a searchable explorer and a live playground per component. Posts are MDX, so they can include code, interactive demos and components from the library.
 
 ## Stack
 
@@ -16,13 +16,15 @@ Calarys is a blog built with Next.js. Posts are MDX, so they can include code an
 
 ```
 calarys/
-├── apps/docs/                 # the blog (package @calarys/blog; the folder keeps its name for Vercel)
+├── apps/docs/                 # the site (package @calarys/blog; the folder keeps its name for Vercel)
 │   └── src/
-│       ├── app/               # routes: / (post list), /blog/[slug], /privacy, /terms
+│       ├── app/               # routes: / (post list), /blog/[slug], /components, /components/[id], /privacy, /terms
 │       ├── content/posts/     # one .mdx file per post, plus _template.mdx
-│       ├── features/posts/    # metadata validation, sorting, reading time, dates, post list
-│       ├── shared/            # Navbar, Footer, PageIntro, global styles
+│       ├── features/          # posts, component-docs, explorer, playground, search (⌘K)
+│       ├── registry/          # one definition per library component (playground controls, docs)
+│       ├── shared/            # Navbar, Footer, PageIntro, CodeBlock, global styles
 │       └── mdx-components.tsx # how MDX elements render
+├── packages/ui/               # @calarys/ui: the components (source-only, no build step)
 └── .github/workflows/ci.yml   # lint, typecheck, test and build on every PR
 ```
 
@@ -59,4 +61,10 @@ pnpm test
    <Demo />
    ```
 
+   Components from the library work the same way: `import { ThinkingIndicator } from "@calarys/ui";`.
+
 The post appears on the home page automatically, newest first. Files that start with `_` are never published. If a metadata field is missing or the date is malformed, the build fails with a message that says what to fix.
+
+## Adding a component
+
+See [`CLAUDE.md`](CLAUDE.md#adding-a-new-component) for the steps and [`packages/ui/README.md`](packages/ui/README.md) for the props of each component.
